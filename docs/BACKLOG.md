@@ -14,7 +14,6 @@
 
 | ID | Пункт | Статус | Зависимость | Коммит |
 |---|---|---|---|---|
-| TECH.07b | Enforce-ветки authMiddleware/resolveDoctorID (401 без/невалидный токен; resolve enforce) — тесты со сбросом sync.Once | ОТКРЫТ | — | — |
 
 ## Заблокированные
 
@@ -41,3 +40,4 @@
 | TECH.06 | HTTP-тесты consent-слоя (handleConsents/ByID/roleOf/List/listConsentsFor*/queryConsents) + cookies (set/clearPatientCookies) — ~20 тестов | ЗАКРЫТО | — | b519084 |
 | TECH.07a | HTTP-тесты auth: changePassword/refresh/resetConfirm + soft-mode authMiddleware/resolveDoctorID — ~19 тестов | ЗАКРЫТО | — | 064f391 |
 | TECH.09 | Рефакторинг authEnforceEnabled — ОТКЛОНЕНО (не требуется: sync.Once сбрасывается в тестах: authEnforceOnce = sync.Once{}) | ЗАКРЫТО | — | 00d3d78 |
+| TECH.07b | Enforce-ветки authMiddleware/resolveDoctorID (401 без/невалидный токен; resolve enforce) — 3 теста, setAuthEnforce | ЗАКРЫТО | — | dedba8b |

@@ -4,19 +4,13 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: 00d3d78 (docs(backlog): TECH.07a закрыт (064f391); STATE Родитель 064f391)
+- Родитель: dedba8b (test(auth): TECH.07b — enforce-ветки authMiddleware/resolveDoctorID; TECH.09 отклонён; покрытие 68.2%)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.07b: enforce-ветки authMiddleware/resolveDoctorID — 3 теста
-  (enforce без токена -> 401, enforce невалидный токен -> 401,
-  resolveDoctorID enforce -> ("",false)) + setAuthEnforce (через
-  authEnforceOnce.Do(func(){}) + authEnforceVal, без sync.Once{}).
-  Файл backend/auth_enforce_test.go.
-- Покрытие: 68.1% -> 68.2%.
-- TECH.09 ОТКЛОНЁН (не требуется: authEnforceOnce сбрасывается/подменяется
-  в тестах); TECH.07b разблокирован из «Заблокированные».
+- TECH.07b закрыт в BACKLOG с hash dedba8b (enforce-ветки
+  authMiddleware/resolveDoctorID, 3 теста, setAuthEnforce).
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция
