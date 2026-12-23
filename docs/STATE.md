@@ -4,18 +4,14 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: 1c0e19f (docs(backlog): TECH.05b закрыт (b456204); STATE Родитель b456204)
+- Родитель: b519084 (test(consent,cookies): TECH.06 — HTTP-тесты consent-слоя + cookies; покрытие 67.1%)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.06: HTTP-тесты consent-слоя + cookies — handleConsents (405/GET->list),
-  handleConsentByID (роутинг: 400/404/403 request), roleOf (patient/doctor/
-  anonymous), handleConsentsList (401/200 doctor/200 patient),
-  listConsentsForDoctor/ForPatient, queryConsents (полный SELECT);
-  setPatientCookies (nil env/both/secure/only access), clearPatientCookies.
-  ~20 тестов, файлы backend/consent_http_test.go, backend/cookies_test.go.
-- Покрытие: 66.1% -> 67.1%.
+- TECH.06 закрыт в BACKLOG с hash b519084 (HTTP-тесты consent-слоя +
+  cookies: handleConsents/ByID/roleOf/List/listConsentsFor*/queryConsents,
+  set/clearPatientCookies, ~20 тестов).
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция

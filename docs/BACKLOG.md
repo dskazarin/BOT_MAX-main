@@ -14,7 +14,6 @@
 
 | ID | Пункт | Статус | Зависимость | Коммит |
 |---|---|---|---|---|
-| TECH.06 | Покрыть HTTP-слой consent (list/query/byID, listConsentsFor*) + cookies (set/clearPatientCookies) | ОТКРЫТ | — | — |
 | TECH.07 | Покрыть частичные дыры auth.go (authMiddleware, resolveDoctorID, changePassword, refresh, resetConfirm) | ОТКРЫТ | — | — |
 
 ## Заблокированные
@@ -39,3 +38,4 @@
 | TECH.04b | HTTP-тесты encounters: Create/Update/Finish/Delete (+audit) — 20 тестов | ЗАКРЫТО | — | 2a0b2f6 |
 | TECH.05a | HTTP-тесты patient_auth: login/refresh/logout/dev-hash/middleware — 25 тестов | ЗАКРЫТО | — | 876cdd7 |
 | TECH.05b | Юнит-тесты хелперов patient_auth: normalizeLogin/nowUTC/FromCtx/account/JTI/revoke* — 15 тестов | ЗАКРЫТО | — | b456204 |
+| TECH.06 | HTTP-тесты consent-слоя (handleConsents/ByID/roleOf/List/listConsentsFor*/queryConsents) + cookies (set/clearPatientCookies) — ~20 тестов | ЗАКРЫТО | — | b519084 |
