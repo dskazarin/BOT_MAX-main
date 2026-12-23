@@ -14,7 +14,8 @@
 
 | ID | Пункт | Статус | Зависимость | Коммит |
 |---|---|---|---|---|
-| TECH.05 | Покрыть HTTP-слой patient_auth (login/refresh/logout, register routes, normalizeLogin, revoke*) | ОТКРЫТ | — | — |
+| TECH.05a | Покрыть HTTP-слой patient_auth: login/refresh/logout, dev-hash, middleware, whitelist/extract | ОТКРЫТ | — | — |
+| TECH.05b | Покрыть хелперы patient_auth: normalizeLogin, nowUTC, withPatientID/FromCtx, getAccountByLogin/ID, touchLastLogin, JTI/revoke* | ОТКРЫТ | — | — |
 | TECH.06 | Покрыть HTTP-слой consent (list/query/byID, listConsentsFor*) + cookies (set/clearPatientCookies) | ОТКРЫТ | — | — |
 | TECH.07 | Покрыть частичные дыры auth.go (authMiddleware, resolveDoctorID, changePassword, refresh, resetConfirm) | ОТКРЫТ | — | — |
 

@@ -4,13 +4,19 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: 2a0b2f6 (test(encounters): TECH.04b — HTTP-тесты Create/Update/Finish/Delete (+audit); покрытие 63.2%)
+- Родитель: d903814 (docs(backlog): TECH.04b закрыт (2a0b2f6); STATE Родитель 2a0b2f6)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.04b закрыт в BACKLOG с hash 2a0b2f6 (HTTP-тесты encounters:
-  Create/Update/Finish/Delete + audit, 20 тестов).
+- TECH.05a: HTTP-тесты patient_auth — login (7: 405/400 json/400 пустые/
+  401 креды/normalize/403 not active/200+cookies), refresh (5: 405/401 нет/
+  401 invalid/401 replay/200 rotation), logout (3: 405/200 без/200 с+отзыв),
+  dev-hash (4: 200 dev/404 prod/405/400), middleware (4: 401 no/invalid/
+  wrong role/200 valid), whitelist+extract (2). 25 тестов,
+  файл backend/patient_auth_http_test.go.
+- Покрытие: 63.2% -> 66.0%.
+- TECH.05 раздроблен: 05a (этот коммит) + 05b (хелперы).
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция
@@ -31,8 +37,8 @@
 
 ## Открыто / следующий старт
 - Бэклог вынесен в docs/BACKLOG.md (ранжированный список).
-  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.05
-  (покрытие HTTP-слоя patient_auth: login/refresh/logout).
+  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.05b
+  (хелперы patient_auth: normalizeLogin/JTI/revoke*).
 - B30.15 / B30.11 / TECH.08 — при появлении docker (см. BACKLOG → Заблокированные).
 - TECH.02 — при появлении node (см. BACKLOG → Заблокированные).
 
