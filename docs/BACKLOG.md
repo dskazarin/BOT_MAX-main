@@ -14,7 +14,8 @@
 
 | ID | Пункт | Статус | Зависимость | Коммит |
 |---|---|---|---|---|
-| TECH.07 | Покрыть частичные дыры auth.go (authMiddleware, resolveDoctorID, changePassword, refresh, resetConfirm) | ОТКРЫТ | — | — |
+| TECH.07a | Покрыть auth-хендлеры (changePassword/refresh/resetConfirm) + soft-mode authMiddleware/resolveDoctorID | ОТКРЫТ | — | — |
+| TECH.09 | Рефакторинг authEnforceEnabled: убрать/сделать сбрасываемым sync.Once (тестируемость enforce-веток) | ОТКРЫТ | — | — |
 
 ## Заблокированные
 
@@ -24,6 +25,7 @@
 | B30.11 | UI-smoke | ЗАБЛОКИРОВАН | docker | — |
 | TECH.02 | node --check (долг) | ЗАБЛОКИРОВАН | node | — |
 | TECH.08 | Покрыть S3-путь (newS3Storage/Get/loadS3Cfg/migrateToS3) — integration | ЗАБЛОКИРОВАН | docker | — |
+| TECH.07b | Enforce-ветки authMiddleware/resolveDoctorID (401 без/невалидный токен; resolve enforce) — заблокировано sync.Once | ЗАБЛОКИРОВАН | рефакторинг authEnforceOnce (TECH.09) | — |
 
 ## Закрытые
 

@@ -4,14 +4,21 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: b519084 (test(consent,cookies): TECH.06 — HTTP-тесты consent-слоя + cookies; покрытие 67.1%)
+- Родитель: d4efece (docs(backlog): TECH.06 закрыт (b519084); STATE Родитель b519084)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.06 закрыт в BACKLOG с hash b519084 (HTTP-тесты consent-слоя +
-  cookies: handleConsents/ByID/roleOf/List/listConsentsFor*/queryConsents,
-  set/clearPatientCookies, ~20 тестов).
+- TECH.07a: HTTP-тесты auth — handleChangePassword (405/401/400 json/
+  400 пустые/400 too short), handleAuthRefresh (405/400 нет токена/
+  401 invalid/401 replay/401 doctor not active/200 success),
+  handlePasswordResetConfirm (405/400 json/400 пустые),
+  authMiddleware soft-mode (whitelist/consent-dual/без токена/невалидный/
+  валидный), resolveDoctorID (ctx/soft-mode stub). ~19 тестов,
+  файл backend/auth_http_test.go.
+- Покрытие: 67.1% -> 68.1%.
+- TECH.07 раздроблен: 07a (этот коммит) + 07b (enforce, заблокировано
+  sync.Once) + TECH.09 (рефакторинг authEnforceEnabled, Открытые).
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция
@@ -32,10 +39,11 @@
 
 ## Открыто / следующий старт
 - Бэклог вынесен в docs/BACKLOG.md (ранжированный список).
-  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.07
-  (частичные дыры auth.go: authMiddleware/resolveDoctorID/changePassword/refresh/resetConfirm).
+  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.09
+  (рефакторинг authEnforceEnabled — тестируемость enforce-веток).
 - B30.15 / B30.11 / TECH.08 — при появлении docker (см. BACKLOG → Заблокированные).
 - TECH.02 — при появлении node (см. BACKLOG → Заблокированные).
+- TECH.07b — при рефакторинге authEnforceOnce (TECH.09).
 
 ## Блокеры
 - docker UNAVAILABLE → B30.15, UI-smoke B30.11 недоступны.
