@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log/slog"
+	"strings"
 	"time"
 
 	_ "modernc.org/sqlite"
@@ -480,6 +481,13 @@ func InitDB(path string) (*sql.DB, error) {
 		return nil, fmt.Errorf("migrate encounters.doctor_id: %w", err)
 	}
 
+	// === B31.x: doctors.email → lowercase (инвариант getDoctorByEmail) ===
+	// Идемпотентно. См. migrateDoctorsEmailLower.
+	if err := migrateDoctorsEmailLower(db); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("migrate doctors.email: %w", err)
+	}
+
 	if err := db.Ping(); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("ping: %w", err)
@@ -791,27 +799,30 @@ func seedAdminRoles(db *sql.DB) error {
 	}
 
 	for _, s := range seeds {
+		// email нормализуется в lowercase — инвариант getDoctorByEmail
+		// (см. migrateDoctorsEmailLower). Seed не должен писать uppercase.
+		email := strings.ToLower(s.Email)
 		var exists int
-		if err := db.QueryRow(`SELECT COUNT(*) FROM doctors WHERE email = ?`, s.Email).Scan(&exists); err != nil {
-			return fmt.Errorf("check %s: %w", s.Email, err)
+		if err := db.QueryRow(`SELECT COUNT(*) FROM doctors WHERE email = ?`, email).Scan(&exists); err != nil {
+			return fmt.Errorf("check %s: %w", email, err)
 		}
 		if exists > 0 {
-			slog.Info("seed: уже есть, пропуск", "email", s.Email)
+			slog.Info("seed: уже есть, пропуск", "email", email)
 			continue
 		}
 		hash, err := HashPassword(s.Password)
 		if err != nil {
-			return fmt.Errorf("hash for %s: %w", s.Email, err)
+			return fmt.Errorf("hash for %s: %w", email, err)
 		}
 		_, err = db.Exec(
 			`INSERT INTO doctors (id, clinic_id, email, password_hash, name, specialty, role, created, active)
 			 VALUES (?, NULL, ?, ?, ?, 'lor', ?, datetime('now'), 1)`,
-			s.ID, s.Email, hash, s.Name, s.Role,
+			s.ID, email, hash, s.Name, s.Role,
 		)
 		if err != nil {
-			return fmt.Errorf("insert %s: %w", s.Email, err)
+			return fmt.Errorf("insert %s: %w", email, err)
 		}
-		slog.Info("seed: создан", "id", s.ID, "email", s.Email, "role", s.Role)
+		slog.Info("seed: создан", "id", s.ID, "email", email, "role", s.Role)
 	}
 	return nil
 }
@@ -1318,6 +1329,30 @@ func migrateEncountersDoctorIdNullable(db *sql.DB) error {
 	}
 
 	slog.Info("migrate: encounters.doctor_id → NULLABLE + ON DELETE SET NULL")
+	return nil
+}
+
+// migrateDoctorsEmailLower приводит doctors.email к нижнему регистру.
+// Идемпотентно: UPDATE ... WHERE email <> LOWER(email) — no-op на уже
+// нормализованных данных. Перед UPDATE проверяет дубли по LOWER(email):
+// если два врача отличаются только регистром — возвращает ошибку, данные
+// не тронуты (иначе UNIQUE-индекс по email упал бы на середине).
+// Инвариант getDoctorByEmail: email хранится в lowercase.
+func migrateDoctorsEmailLower(db *sql.DB) error {
+	var dupes int
+	if err := db.QueryRow(`
+		SELECT COUNT(*) FROM (
+			SELECT LOWER(email) AS le FROM doctors
+			GROUP BY LOWER(email) HAVING COUNT(*) > 1
+		)`).Scan(&dupes); err != nil {
+		return fmt.Errorf("check duplicates: %w", err)
+	}
+	if dupes > 0 {
+		return fmt.Errorf("doctors.email: %d групп дублей по LOWER(email), миграция прервана", dupes)
+	}
+	if _, err := db.Exec(`UPDATE doctors SET email = LOWER(email) WHERE email <> LOWER(email)`); err != nil {
+		return fmt.Errorf("lowercase update: %w", err)
+	}
 	return nil
 }
 
