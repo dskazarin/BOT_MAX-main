@@ -4,13 +4,18 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: 5b9bcee (test(encounters): TECH.04a — HTTP-тесты byID/prefill/RBAC/Get; 04b выделен)
+- Родитель: 0c16d13 (docs(backlog): TECH.04a закрыт (5b9bcee); STATE Родитель 5b9bcee)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.04a закрыт в BACKLOG с hash 5b9bcee (HTTP-тесты encounters:
-  byID/prefill/RBAC/Get, 21 тест).
+- TECH.04b: HTTP-тесты encounters — Create (7: invalid json/no patient_id/
+  not found/bad kind/doctor forced own/admin sets doctor/success+audit),
+  Update (3: invalid json/finished 403/invalid status 400),
+  Finish (5: 404/admin 403/foreign 403/already finished 400/success+audit),
+  Delete (5: 404/admin 403/foreign 403/not draft 403/success 204+audit).
+  20 тестов, файл backend/encounters_crud_write_http_test.go.
+- Покрытие: 60.0% -> 63.2% (04a+04b).
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция
@@ -31,8 +36,8 @@
 
 ## Открыто / следующий старт
 - Бэклог вынесен в docs/BACKLOG.md (ранжированный список).
-  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.04b
-  (покрытие HTTP-слоя encounters: Create/Update/Finish/Delete).
+  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.05
+  (покрытие HTTP-слоя patient_auth: login/refresh/logout).
 - B30.15 / B30.11 / TECH.08 — при появлении docker (см. BACKLOG → Заблокированные).
 - TECH.02 — при появлении node (см. BACKLOG → Заблокированные).
 
