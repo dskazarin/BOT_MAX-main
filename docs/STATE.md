@@ -4,18 +4,13 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: 0c16d13 (docs(backlog): TECH.04a закрыт (5b9bcee); STATE Родитель 5b9bcee)
+- Родитель: 2a0b2f6 (test(encounters): TECH.04b — HTTP-тесты Create/Update/Finish/Delete (+audit); покрытие 63.2%)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.04b: HTTP-тесты encounters — Create (7: invalid json/no patient_id/
-  not found/bad kind/doctor forced own/admin sets doctor/success+audit),
-  Update (3: invalid json/finished 403/invalid status 400),
-  Finish (5: 404/admin 403/foreign 403/already finished 400/success+audit),
-  Delete (5: 404/admin 403/foreign 403/not draft 403/success 204+audit).
-  20 тестов, файл backend/encounters_crud_write_http_test.go.
-- Покрытие: 60.0% -> 63.2% (04a+04b).
+- TECH.04b закрыт в BACKLOG с hash 2a0b2f6 (HTTP-тесты encounters:
+  Create/Update/Finish/Delete + audit, 20 тестов).
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция

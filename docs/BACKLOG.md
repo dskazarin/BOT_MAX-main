@@ -14,7 +14,6 @@
 
 | ID | Пункт | Статус | Зависимость | Коммит |
 |---|---|---|---|---|
-| TECH.04b | Покрыть HTTP-слой encounters: Create/Update/Finish/Delete (+ audit) | ОТКРЫТ | — | — |
 | TECH.05 | Покрыть HTTP-слой patient_auth (login/refresh/logout, register routes, normalizeLogin, revoke*) | ОТКРЫТ | — | — |
 | TECH.06 | Покрыть HTTP-слой consent (list/query/byID, listConsentsFor*) + cookies (set/clearPatientCookies) | ОТКРЫТ | — | — |
 | TECH.07 | Покрыть частичные дыры auth.go (authMiddleware, resolveDoctorID, changePassword, refresh, resetConfirm) | ОТКРЫТ | — | — |
@@ -38,3 +37,4 @@
 | TECH.01 | Завести docs/BACKLOG.md как носитель бэклога | ЗАКРЫТО | — | 6f2aa98 |
 | TECH.03 | Триаж покрытия тестами: 60.0% (без кэша, -coverpkg); непокрыт HTTP-слой encounters/consent/patient_auth, частично auth.go; main/registerRoutes — не кандидаты | ЗАКРЫТО | — | 937d06a |
 | TECH.04a | HTTP-тесты encounters: byID (роутинг), prefill, canRead/canMutate (RBAC), Get — 21 тест | ЗАКРЫТО | — | 5b9bcee |
+| TECH.04b | HTTP-тесты encounters: Create/Update/Finish/Delete (+audit) — 20 тестов | ЗАКРЫТО | — | 2a0b2f6 |
