@@ -14,7 +14,8 @@
 
 | ID | Пункт | Статус | Зависимость | Коммит |
 |---|---|---|---|---|
-| TECH.04 | Покрыть HTTP-слой encounters (CRUD: create/get/update/finish/delete/prefill/byID, canRead/canMutate) | ОТКРЫТ | — | — |
+| TECH.04a | Покрыть HTTP-слой encounters: byID (роутинг), prefill, canRead/canMutate (RBAC), Get | ОТКРЫТ | — | — |
+| TECH.04b | Покрыть HTTP-слой encounters: Create/Update/Finish/Delete (+ audit) | ОТКРЫТ | — | — |
 | TECH.05 | Покрыть HTTP-слой patient_auth (login/refresh/logout, register routes, normalizeLogin, revoke*) | ОТКРЫТ | — | — |
 | TECH.06 | Покрыть HTTP-слой consent (list/query/byID, listConsentsFor*) + cookies (set/clearPatientCookies) | ОТКРЫТ | — | — |
 | TECH.07 | Покрыть частичные дыры auth.go (authMiddleware, resolveDoctorID, changePassword, refresh, resetConfirm) | ОТКРЫТ | — | — |

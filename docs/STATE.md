@@ -4,15 +4,18 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: 937d06a (docs(state): хвосты сессии 5 — Текущая точка 3ca38a3, грабли heredoc/--no-pager)
+- Родитель: b2cfa26 (docs(backlog): TECH.03 триаж покрытия закрыт; заведены TECH.04-08 (HTTP-слой, auth, S3))
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- Триаж покрытия (TECH.03): total 60.0% (без кэша, -coverpkg);
-  непокрыт HTTP-слой encounters/consent/patient_auth, частично auth.go;
-  S3 — заблокировано docker; main/registerRoutes — не кандидаты.
-- Заведены TECH.04..TECH.07 (Открытые) и TECH.08 (Заблокированные, docker).
+- TECH.04a: HTTP-тесты encounters — byID (роутинг 400/404/405),
+  prefill (405/400/404/200 found:false/true), canRead/canMutate через
+  Get/PATCH (doctor own/foreign, admin own/foreign, superadmin, no-auth),
+  Get 404/403/200. 21 тест, файл backend/encounters_crud_http_test.go.
+- Попутно: encSeedForeignDoctor (DOC-OTHER для FK), encCleanupEncounter
+  (t.Cleanup — общая :memory: БД, не ломаем AdminOwnClinic).
+- TECH.04 раздроблен: 04a (этот коммит) + 04b (Create/Update/Finish/Delete).
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция
@@ -33,8 +36,8 @@
 
 ## Открыто / следующий старт
 - Бэклог вынесен в docs/BACKLOG.md (ранжированный список).
-  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.04
-  (покрытие HTTP-слоя encounters, CRUD).
+  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.04b
+  (покрытие HTTP-слоя encounters: Create/Update/Finish/Delete).
 - B30.15 / B30.11 / TECH.08 — при появлении docker (см. BACKLOG → Заблокированные).
 - TECH.02 — при появлении node (см. BACKLOG → Заблокированные).
 
