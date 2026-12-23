@@ -4,19 +4,13 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: d903814 (docs(backlog): TECH.04b закрыт (2a0b2f6); STATE Родитель 2a0b2f6)
+- Родитель: 876cdd7 (test(patient_auth): TECH.05a — HTTP-тесты login/refresh/logout/dev-hash/middleware; покрытие 66.0%)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.05a: HTTP-тесты patient_auth — login (7: 405/400 json/400 пустые/
-  401 креды/normalize/403 not active/200+cookies), refresh (5: 405/401 нет/
-  401 invalid/401 replay/200 rotation), logout (3: 405/200 без/200 с+отзыв),
-  dev-hash (4: 200 dev/404 prod/405/400), middleware (4: 401 no/invalid/
-  wrong role/200 valid), whitelist+extract (2). 25 тестов,
-  файл backend/patient_auth_http_test.go.
-- Покрытие: 63.2% -> 66.0%.
-- TECH.05 раздроблен: 05a (этот коммит) + 05b (хелперы).
+- TECH.05a закрыт в BACKLOG с hash 876cdd7 (HTTP-тесты patient_auth:
+  login/refresh/logout/dev-hash/middleware, 25 тестов).
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция
