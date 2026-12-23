@@ -4,18 +4,13 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: b2cfa26 (docs(backlog): TECH.03 триаж покрытия закрыт; заведены TECH.04-08 (HTTP-слой, auth, S3))
+- Родитель: 5b9bcee (test(encounters): TECH.04a — HTTP-тесты byID/prefill/RBAC/Get; 04b выделен)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.04a: HTTP-тесты encounters — byID (роутинг 400/404/405),
-  prefill (405/400/404/200 found:false/true), canRead/canMutate через
-  Get/PATCH (doctor own/foreign, admin own/foreign, superadmin, no-auth),
-  Get 404/403/200. 21 тест, файл backend/encounters_crud_http_test.go.
-- Попутно: encSeedForeignDoctor (DOC-OTHER для FK), encCleanupEncounter
-  (t.Cleanup — общая :memory: БД, не ломаем AdminOwnClinic).
-- TECH.04 раздроблен: 04a (этот коммит) + 04b (Create/Update/Finish/Delete).
+- TECH.04a закрыт в BACKLOG с hash 5b9bcee (HTTP-тесты encounters:
+  byID/prefill/RBAC/Get, 21 тест).
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция

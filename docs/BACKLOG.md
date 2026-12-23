@@ -14,7 +14,6 @@
 
 | ID | Пункт | Статус | Зависимость | Коммит |
 |---|---|---|---|---|
-| TECH.04a | Покрыть HTTP-слой encounters: byID (роутинг), prefill, canRead/canMutate (RBAC), Get | ОТКРЫТ | — | — |
 | TECH.04b | Покрыть HTTP-слой encounters: Create/Update/Finish/Delete (+ audit) | ОТКРЫТ | — | — |
 | TECH.05 | Покрыть HTTP-слой patient_auth (login/refresh/logout, register routes, normalizeLogin, revoke*) | ОТКРЫТ | — | — |
 | TECH.06 | Покрыть HTTP-слой consent (list/query/byID, listConsentsFor*) + cookies (set/clearPatientCookies) | ОТКРЫТ | — | — |
@@ -38,3 +37,4 @@
 | — | «другие списки» (encounters-таймлайн, history, renderRecords) | ЗАКРЫТО | — | сессия 3 |
 | TECH.01 | Завести docs/BACKLOG.md как носитель бэклога | ЗАКРЫТО | — | 6f2aa98 |
 | TECH.03 | Триаж покрытия тестами: 60.0% (без кэша, -coverpkg); непокрыт HTTP-слой encounters/consent/patient_auth, частично auth.go; main/registerRoutes — не кандидаты | ЗАКРЫТО | — | 937d06a |
+| TECH.04a | HTTP-тесты encounters: byID (роутинг), prefill, canRead/canMutate (RBAC), Get — 21 тест | ЗАКРЫТО | — | 5b9bcee |
