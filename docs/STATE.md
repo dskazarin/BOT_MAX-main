@@ -4,13 +4,18 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: b456204 (test(patient_auth): TECH.05b — юнит-тесты хелперов (normalizeLogin/JTI/revoke*); покрытие 66.1%)
+- Родитель: 1c0e19f (docs(backlog): TECH.05b закрыт (b456204); STATE Родитель b456204)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.05b закрыт в BACKLOG с hash b456204 (юнит-тесты хелперов
-  patient_auth: normalizeLogin/JTI/revoke*, 15 тестов).
+- TECH.06: HTTP-тесты consent-слоя + cookies — handleConsents (405/GET->list),
+  handleConsentByID (роутинг: 400/404/403 request), roleOf (patient/doctor/
+  anonymous), handleConsentsList (401/200 doctor/200 patient),
+  listConsentsForDoctor/ForPatient, queryConsents (полный SELECT);
+  setPatientCookies (nil env/both/secure/only access), clearPatientCookies.
+  ~20 тестов, файлы backend/consent_http_test.go, backend/cookies_test.go.
+- Покрытие: 66.1% -> 67.1%.
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция
@@ -31,8 +36,8 @@
 
 ## Открыто / следующий старт
 - Бэклог вынесен в docs/BACKLOG.md (ранжированный список).
-  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.06
-  (покрытие HTTP-слоя consent: list/query/byID + cookies).
+  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.07
+  (частичные дыры auth.go: authMiddleware/resolveDoctorID/changePassword/refresh/resetConfirm).
 - B30.15 / B30.11 / TECH.08 — при появлении docker (см. BACKLOG → Заблокированные).
 - TECH.02 — при появлении node (см. BACKLOG → Заблокированные).
 
