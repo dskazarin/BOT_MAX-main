@@ -14,7 +14,6 @@
 
 | ID | Пункт | Статус | Зависимость | Коммит |
 |---|---|---|---|---|
-| TECH.07a | Покрыть auth-хендлеры (changePassword/refresh/resetConfirm) + soft-mode authMiddleware/resolveDoctorID | ОТКРЫТ | — | — |
 | TECH.09 | Рефакторинг authEnforceEnabled: убрать/сделать сбрасываемым sync.Once (тестируемость enforce-веток) | ОТКРЫТ | — | — |
 
 ## Заблокированные
@@ -41,3 +40,4 @@
 | TECH.05a | HTTP-тесты patient_auth: login/refresh/logout/dev-hash/middleware — 25 тестов | ЗАКРЫТО | — | 876cdd7 |
 | TECH.05b | Юнит-тесты хелперов patient_auth: normalizeLogin/nowUTC/FromCtx/account/JTI/revoke* — 15 тестов | ЗАКРЫТО | — | b456204 |
 | TECH.06 | HTTP-тесты consent-слоя (handleConsents/ByID/roleOf/List/listConsentsFor*/queryConsents) + cookies (set/clearPatientCookies) — ~20 тестов | ЗАКРЫТО | — | b519084 |
+| TECH.07a | HTTP-тесты auth: changePassword/refresh/resetConfirm + soft-mode authMiddleware/resolveDoctorID — ~19 тестов | ЗАКРЫТО | — | 064f391 |

@@ -4,21 +4,14 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: d4efece (docs(backlog): TECH.06 закрыт (b519084); STATE Родитель b519084)
+- Родитель: 064f391 (test(auth): TECH.07a — HTTP-тесты changePassword/refresh/resetConfirm + soft-mode middleware; покрытие 68.1%)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.07a: HTTP-тесты auth — handleChangePassword (405/401/400 json/
-  400 пустые/400 too short), handleAuthRefresh (405/400 нет токена/
-  401 invalid/401 replay/401 doctor not active/200 success),
-  handlePasswordResetConfirm (405/400 json/400 пустые),
-  authMiddleware soft-mode (whitelist/consent-dual/без токена/невалидный/
-  валидный), resolveDoctorID (ctx/soft-mode stub). ~19 тестов,
-  файл backend/auth_http_test.go.
-- Покрытие: 67.1% -> 68.1%.
-- TECH.07 раздроблен: 07a (этот коммит) + 07b (enforce, заблокировано
-  sync.Once) + TECH.09 (рефакторинг authEnforceEnabled, Открытые).
+- TECH.07a закрыт в BACKLOG с hash 064f391 (HTTP-тесты auth:
+  changePassword/refresh/resetConfirm + soft-mode authMiddleware/
+  resolveDoctorID, ~19 тестов).
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция
