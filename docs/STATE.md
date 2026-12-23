@@ -4,13 +4,18 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: 876cdd7 (test(patient_auth): TECH.05a — HTTP-тесты login/refresh/logout/dev-hash/middleware; покрытие 66.0%)
+- Родитель: a994f16 (docs(backlog): TECH.05a закрыт (876cdd7); STATE Родитель 876cdd7)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.05a закрыт в BACKLOG с hash 876cdd7 (HTTP-тесты patient_auth:
-  login/refresh/logout/dev-hash/middleware, 25 тестов).
+- TECH.05b: юнит-тесты хелперов patient_auth — normalizeLogin (trim+lower,
+  5 кейсов), nowUTC (RFC3339 UTC), withPatientID/patientIDFromCtx (2),
+  getPatientAccountByLogin/ByID (find+not found, 4), touchPatientLastLogin,
+  savePatientRefreshJTI/isPatientRefreshRevoked (2), revokePatientRefreshJTI
+  (идемпотентность), revokeAllPatientRefresh (2->0). 15 тестов,
+  файл backend/patient_auth_helpers_test.go.
+- Покрытие: 66.0% -> 66.1%.
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция
@@ -31,8 +36,8 @@
 
 ## Открыто / следующий старт
 - Бэклог вынесен в docs/BACKLOG.md (ранжированный список).
-  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.05b
-  (хелперы patient_auth: normalizeLogin/JTI/revoke*).
+  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.06
+  (покрытие HTTP-слоя consent: list/query/byID + cookies).
 - B30.15 / B30.11 / TECH.08 — при появлении docker (см. BACKLOG → Заблокированные).
 - TECH.02 — при появлении node (см. BACKLOG → Заблокированные).
 
