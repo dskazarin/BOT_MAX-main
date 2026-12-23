@@ -4,18 +4,13 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: a994f16 (docs(backlog): TECH.05a закрыт (876cdd7); STATE Родитель 876cdd7)
+- Родитель: b456204 (test(patient_auth): TECH.05b — юнит-тесты хелперов (normalizeLogin/JTI/revoke*); покрытие 66.1%)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.05b: юнит-тесты хелперов patient_auth — normalizeLogin (trim+lower,
-  5 кейсов), nowUTC (RFC3339 UTC), withPatientID/patientIDFromCtx (2),
-  getPatientAccountByLogin/ByID (find+not found, 4), touchPatientLastLogin,
-  savePatientRefreshJTI/isPatientRefreshRevoked (2), revokePatientRefreshJTI
-  (идемпотентность), revokeAllPatientRefresh (2->0). 15 тестов,
-  файл backend/patient_auth_helpers_test.go.
-- Покрытие: 66.0% -> 66.1%.
+- TECH.05b закрыт в BACKLOG с hash b456204 (юнит-тесты хелперов
+  patient_auth: normalizeLogin/JTI/revoke*, 15 тестов).
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция
