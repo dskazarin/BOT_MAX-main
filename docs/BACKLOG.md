@@ -14,7 +14,7 @@
 
 | ID | Пункт | Статус | Зависимость | Коммит |
 |---|---|---|---|---|
-| TECH.09 | Рефакторинг authEnforceEnabled: убрать/сделать сбрасываемым sync.Once (тестируемость enforce-веток) | ОТКРЫТ | — | — |
+| TECH.07b | Enforce-ветки authMiddleware/resolveDoctorID (401 без/невалидный токен; resolve enforce) — тесты со сбросом sync.Once | ОТКРЫТ | — | — |
 
 ## Заблокированные
 
@@ -24,7 +24,6 @@
 | B30.11 | UI-smoke | ЗАБЛОКИРОВАН | docker | — |
 | TECH.02 | node --check (долг) | ЗАБЛОКИРОВАН | node | — |
 | TECH.08 | Покрыть S3-путь (newS3Storage/Get/loadS3Cfg/migrateToS3) — integration | ЗАБЛОКИРОВАН | docker | — |
-| TECH.07b | Enforce-ветки authMiddleware/resolveDoctorID (401 без/невалидный токен; resolve enforce) — заблокировано sync.Once | ЗАБЛОКИРОВАН | рефакторинг authEnforceOnce (TECH.09) | — |
 
 ## Закрытые
 
@@ -41,3 +40,4 @@
 | TECH.05b | Юнит-тесты хелперов patient_auth: normalizeLogin/nowUTC/FromCtx/account/JTI/revoke* — 15 тестов | ЗАКРЫТО | — | b456204 |
 | TECH.06 | HTTP-тесты consent-слоя (handleConsents/ByID/roleOf/List/listConsentsFor*/queryConsents) + cookies (set/clearPatientCookies) — ~20 тестов | ЗАКРЫТО | — | b519084 |
 | TECH.07a | HTTP-тесты auth: changePassword/refresh/resetConfirm + soft-mode authMiddleware/resolveDoctorID — ~19 тестов | ЗАКРЫТО | — | 064f391 |
+| TECH.09 | Рефакторинг authEnforceEnabled — ОТКЛОНЕНО (не требуется: sync.Once сбрасывается в тестах: authEnforceOnce = sync.Once{}) | ЗАКРЫТО | — | 00d3d78 |

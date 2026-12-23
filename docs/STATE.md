@@ -4,14 +4,19 @@
 > `cat docs/STATE.md` + `git log -1`. Точка восстановления = HEAD этого коммита.
 
 ## Текущая точка
-- Родитель: 064f391 (test(auth): TECH.07a — HTTP-тесты changePassword/refresh/resetConfirm + soft-mode middleware; покрытие 68.1%)
+- Родитель: 00d3d78 (docs(backlog): TECH.07a закрыт (064f391); STATE Родитель 064f391)
 - Ветка: main / origin/main
 - Статус: дерево чистое, запушено
 
 ## Что сделано в этом коммите
-- TECH.07a закрыт в BACKLOG с hash 064f391 (HTTP-тесты auth:
-  changePassword/refresh/resetConfirm + soft-mode authMiddleware/
-  resolveDoctorID, ~19 тестов).
+- TECH.07b: enforce-ветки authMiddleware/resolveDoctorID — 3 теста
+  (enforce без токена -> 401, enforce невалидный токен -> 401,
+  resolveDoctorID enforce -> ("",false)) + setAuthEnforce (через
+  authEnforceOnce.Do(func(){}) + authEnforceVal, без sync.Once{}).
+  Файл backend/auth_enforce_test.go.
+- Покрытие: 68.1% -> 68.2%.
+- TECH.09 ОТКЛОНЁН (не требуется: authEnforceOnce сбрасывается/подменяется
+  в тестах); TECH.07b разблокирован из «Заблокированные».
 
 ## Инварианты и договорённости (действуют до отмены)
 - doctors.email хранится в lowercase: seed (seedAdminRoles) + миграция
@@ -32,11 +37,9 @@
 
 ## Открыто / следующий старт
 - Бэклог вынесен в docs/BACKLOG.md (ранжированный список).
-  Следующий кандидат = верхний ОТКРЫТЫЙ пункт в BACKLOG → TECH.09
-  (рефакторинг authEnforceEnabled — тестируемость enforce-веток).
+  ОТКРЫТЫХ пунктов нет — назвать новый пункт (или ждать docker/node).
 - B30.15 / B30.11 / TECH.08 — при появлении docker (см. BACKLOG → Заблокированные).
 - TECH.02 — при появлении node (см. BACKLOG → Заблокированные).
-- TECH.07b — при рефакторинге authEnforceOnce (TECH.09).
 
 ## Блокеры
 - docker UNAVAILABLE → B30.15, UI-smoke B30.11 недоступны.
